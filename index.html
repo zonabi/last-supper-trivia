@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last Supper Trivia — POC</title>
+<style>
+  :root{
+    --bg:#140c0a; --bg2:#2b1a13; --panel:#22150f; --line:#4a3324;
+    --gold:#e3b862; --gold2:#f6dd9c; --ink:#f3e9d6; --dim:#b39f84; --bad:#d9663c;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{background:#140c0a}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:var(--sans); color:var(--ink);
+    background:radial-gradient(120% 80% at 50% 0%, var(--bg2) 0%, var(--bg) 70%) fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 2px 10px}
+  h1{font-family:var(--serif);font-weight:600;font-size:22px;margin:0;letter-spacing:.3px;color:var(--gold2)}
+  h1 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);font-weight:500;margin-top:2px}
+  .scorebox{text-align:right;font-variant-numeric:tabular-nums}
+  .scorebox b{font-family:var(--serif);font-size:24px;color:var(--gold2)}
+  .scorebox span{display:block;font-size:11px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase}
+
+  .stage{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#1a0f0b;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  .stage svg{display:block;width:100%;height:auto}
+  .fig{transition:transform .35s ease}
+  .fig .robe{transition:filter .35s}
+  .fig.dim{opacity:.72}
+  .fig.active{transform:translateY(-7px)}
+  .fig.active .head, .fig.active .robe{stroke:var(--gold2);stroke-width:1.6}
+  .fig .tag{opacity:0;transition:opacity .3s;font:600 10px var(--sans);fill:var(--gold2);letter-spacing:.4px}
+  .fig.active .tag{opacity:1}
+  .flame{opacity:0;transform-origin:center bottom;transform-box:fill-box}
+  .candle.lit .flame{opacity:1;animation:flick 1.6s ease-in-out infinite}
+  .candle.lit .halo{opacity:.55}
+  .candle.cur .wax{stroke:var(--gold2);stroke-width:1.2}
+  .candle.miss .wax{fill:#6b5f55}
+  .candle.miss .smoke{opacity:.6}
+  .halo{opacity:0;transition:opacity .5s}
+  .smoke{opacity:0}
+  @keyframes flick{0%,100%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.1) rotate(2deg)}}
+  @keyframes gasp{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}}
+  .stage.gasp .fig{animation:gasp .6s ease}
+
+  .panel{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .asker{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between}
+  .prompt{font-family:var(--serif);font-size:25px;line-height:1.25;margin:6px 0 4px}
+  .ref{font-size:12px;color:var(--dim)}
+  .timer{height:6px;background:#3a281c;border-radius:6px;overflow:hidden;margin:14px 0 12px}
+  .timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:left;transition:background .3s}
+  .timer.low i{background:var(--bad)}
+  form{display:flex;gap:8px}
+  input[type=text]{
+    flex:1;min-width:0;font:500 18px var(--sans);color:var(--ink);background:#150d09;border:1px solid var(--line);
+    border-radius:10px;padding:13px 14px;outline:none
+  }
+  input[type=text]:focus{border-color:var(--gold)}
+  input.shake{animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{
+    font:600 15px var(--sans);color:#231407;background:linear-gradient(180deg,var(--gold2),var(--gold));border:0;border-radius:10px;
+    padding:13px 18px;cursor:pointer
+  }
+  button.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+  button:focus-visible, input:focus-visible, summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+  .msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--dim)}
+  .msg.bad{color:var(--bad)}
+  .reveal{display:flex;align-items:center;gap:14px;margin-top:6px}
+  .reveal .emo{font-size:42px;line-height:1}
+  .reveal .t{font-family:var(--serif);font-size:22px}
+  .reveal .s{font-size:14px;color:var(--dim);margin-top:2px}
+  .reveal .pts{margin-left:auto;font-family:var(--serif);font-size:30px;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .lede{font-family:var(--serif);font-size:20px;line-height:1.4;margin:0 0 10px}
+  .how{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--dim)}
+  .tiers{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+  .tiers div{border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;color:var(--dim)}
+  .tiers div b{display:block;font-size:20px}
+  .tiers div em{display:block;font-style:normal;color:var(--gold2);font-weight:600;margin-top:2px}
+  .res-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .res-head .big{font-family:var(--serif);font-size:44px;color:var(--gold2);line-height:1}
+  .res-head .big small{font-size:16px;color:var(--dim)}
+  .rank{font-family:var(--serif);font-size:20px}
+  .grid{font-size:28px;letter-spacing:4px;margin:12px 0 4px}
+  .item{border-top:1px solid var(--line);padding:12px 0}
+  .item .q{font-size:13px;color:var(--dim)}
+  .item .a{display:flex;justify-content:space-between;gap:10px;font-size:16px;margin-top:3px}
+  .item .a b{color:var(--gold2);font-variant-numeric:tabular-nums}
+  .item .m{font-size:13px;margin-top:4px;color:var(--dim)}
+  .item .m i{color:#fff3b0;font-style:normal;font-weight:600}
+  details{margin-top:6px;font-size:13px;color:var(--dim)}
+  summary{cursor:pointer;color:var(--gold)}
+  details p{margin:6px 0 0;line-height:1.5}
+  .note{font-size:12px;color:var(--dim);margin-top:14px;line-height:1.5}
+  @media (max-width:520px){ .prompt{font-size:21px} .tiers{grid-template-columns:repeat(3,1fr)} h1{font-size:19px} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Last Supper Trivia<small>the daily table · POC</small></h1>
+    <div class="scorebox"><b id="score">0</b><span id="progress">of 700</span></div>
+  </header>
+  <div class="stage" id="stage"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div>
+
+<script>
+/* ---------- content ---------- */
+const TIERS = [
+  {n:'Milk',         e:'🥛', p:10,  c:'#efe9dc', line:'Everyone at the table knew that one.'},
+  {n:'Bread',        e:'🍞', p:25,  c:'#e0a95a', line:'Good, honest bread.'},
+  {n:'Fish',         e:'🐟', p:45,  c:'#7cc0d6', line:'Now you are casting into deeper water.'},
+  {n:'Honey',        e:'🍯', p:65,  c:'#f5b82e', line:'Sweeter than honey from the comb.'},
+  {n:'Solid Food',   e:'🍖', p:85,  c:'#ee7a4d', line:'Solid food. That is for the mature.'},
+  {n:'Hidden Manna', e:'✨', p:100, c:'#fff6c2', line:'Hidden manna! The whole table stirs.'}
+];
+const MISS = {e:'🕯️', line:'The candle stays dark.'};
+const DISCIPLES = ['Peter','Andrew','James','John','Philip','Bartholomew','Matthew','Thomas','James the Less','Thaddaeus','Simon','Judas'];
+
+// each answer: [display name, tier 0-5, aliases]
+const PROMPTS = [
+ {q:'Name one of the twelve disciples.', ref:'Matthew 10:2–4', a:[
+  ['Peter',0,['simon peter','simon','cephas']],['John',0,[]],['Judas Iscariot',0,['judas']],
+  ['Matthew',1,['levi']],['James, son of Zebedee',1,['james','james son of zebedee','james the greater']],['Thomas',1,['didymus','doubting thomas']],
+  ['Andrew',2,[]],['Philip',2,[]],
+  ['Bartholomew',3,['nathanael','nathaniel']],
+  ['Simon the Zealot',4,['simon zealot','simon the canaanite','simon the cananaean']],['Thaddaeus',4,['thaddeus','jude','judas son of james','lebbaeus']],
+  ['James, son of Alphaeus',5,['james son of alphaeus','james the less','james the lesser','james the younger']]]},
+ {q:'Name a book of the New Testament.', ref:'27 books', a:[
+  ['Matthew',0,[]],['Mark',0,[]],['Luke',0,[]],['John',0,[]],['Acts',0,['acts of the apostles']],['Romans',0,[]],['Revelation',0,['revelations','apocalypse']],
+  ['1 Corinthians',1,[]],['2 Corinthians',1,[]],['Galatians',1,[]],['Ephesians',1,[]],['Hebrews',1,[]],['James',1,[]],
+  ['Philippians',2,[]],['Colossians',2,[]],['1 Thessalonians',2,[]],['1 Timothy',2,[]],['1 Peter',2,[]],['1 John',2,[]],
+  ['2 Thessalonians',3,[]],['2 Timothy',3,[]],['Titus',3,[]],['2 Peter',3,[]],['Jude',3,[]],
+  ['Philemon',4,[]],['2 John',4,[]],
+  ['3 John',5,[]]]},
+ {q:'Name one of the ten plagues of Egypt.', ref:'Exodus 7–12', a:[
+  ['Frogs',0,['frog']],['Locusts',0,['locust']],
+  ['Water turned to blood',1,['blood','water to blood','water into blood','nile to blood','river of blood','river to blood']],
+  ['Death of the firstborn',1,['firstborn','first born','death of firstborn','death of the first born','death of first born','killing of the firstborn']],
+  ['Darkness',2,['dark','three days of darkness']],['Hail',2,['hailstorm','hail and fire','fire and hail','thunder and hail']],
+  ['Boils',3,['boil','sores','boils and sores']],['Flies',3,['fly','swarms of flies','swarm of flies']],
+  ['Gnats',4,['gnat','lice']],
+  ['Pestilence on livestock',5,['livestock','pestilence','death of livestock','diseased livestock','livestock disease','murrain','cattle','death of cattle']]]},
+ {q:'Name one of the twelve sons of Jacob.', ref:'Genesis 35:23–26', a:[
+  ['Joseph',0,[]],['Benjamin',0,[]],['Judah',1,[]],['Levi',1,[]],['Reuben',2,['ruben']],['Simeon',2,[]],
+  ['Dan',3,[]],['Gad',3,[]],['Asher',3,[]],['Naphtali',4,[]],['Zebulun',4,['zebulon']],['Issachar',5,[]]]},
+ {q:'Name a fruit of the Spirit.', ref:'Galatians 5:22–23', a:[
+  ['Love',0,[]],['Joy',0,[]],['Peace',0,[]],['Patience',1,['longsuffering','long suffering','forbearance']],['Kindness',1,[]],
+  ['Goodness',2,[]],['Faithfulness',3,['faith']],['Gentleness',4,['meekness']],['Self-control',5,['self control','selfcontrol','temperance']]]},
+ {q:'Name a judge from the book of Judges.', ref:'Judges 3–16', a:[
+  ['Samson',0,['sampson']],['Gideon',1,['jerubbaal']],['Deborah',1,['debra']],['Ehud',2,[]],['Jephthah',2,['jephtha']],
+  ['Othniel',3,[]],['Shamgar',3,[]],['Tola',4,[]],['Jair',4,[]],['Elon',4,[]],['Abdon',4,[]],['Ibzan',5,[]]]},
+ {q:'Name one of the seven churches of Revelation.', ref:'Revelation 2–3', a:[
+  ['Ephesus',0,[]],['Laodicea',1,[]],['Philadelphia',1,[]],['Smyrna',2,[]],['Sardis',3,[]],
+  ['Pergamum',4,['pergamos','pergamon']],['Thyatira',5,[]]]},
+ {q:'Name a king of Israel or Judah.', ref:'1 Samuel – 2 Kings', a:[
+  ['David',0,[]],['Solomon',0,[]],['Saul',0,[]],
+  ['Ahab',1,[]],['Hezekiah',1,[]],['Josiah',1,[]],
+  ['Rehoboam',2,[]],['Jeroboam',2,[]],['Jehoshaphat',2,[]],
+  ['Uzziah',3,['azariah']],['Jehu',3,[]],['Manasseh',3,[]],['Asa',3,[]],['Zedekiah',3,[]],
+  ['Ahaz',4,[]],['Jotham',4,[]],['Joash',4,['jehoash']],['Omri',4,[]],['Hoshea',4,[]],['Amaziah',4,[]],['Jehoiakim',4,[]],
+  ['Jehoiachin',4,['jeconiah','coniah']],['Abijah',4,['abijam']],['Jehoram',4,['joram']],['Ahaziah',4,[]],['Amon',4,[]],
+  ['Jehoahaz',4,[]],['Nadab',4,[]],['Baasha',4,[]],['Elah',4,[]],['Zimri',4,[]],['Menahem',4,[]],['Pekah',4,[]],
+  ['Shallum',4,[]],['Zechariah',4,[]],['Ish-bosheth',4,['ishbosheth','ish bosheth','ishbaal']],
+  ['Pekahiah',5,[]]]},
+ {q:'Name one of the twelve minor prophets.', ref:'Hosea – Malachi', a:[
+  ['Jonah',0,[]],['Hosea',1,[]],['Amos',1,[]],['Micah',1,[]],['Joel',2,[]],['Malachi',2,[]],['Zechariah',2,[]],
+  ['Habakkuk',3,['habakuk','habbakuk']],['Haggai',3,[]],['Zephaniah',4,[]],['Obadiah',4,[]],['Nahum',5,[]]]}
+];
+const ROUNDS = 7, SECONDS = 25;
+
+/* ---------- matching ---------- */
+function norm(s){
+  s = String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  s = s.replace(/^(the|st|saint|king|book of|gospel of|letter to the|epistle to the|a|an) /,'');
+  s = s.replace(/^(first|1st|i) /,'1 ').replace(/^(second|2nd|ii) /,'2 ').replace(/^(third|3rd|iii) /,'3 ');
+  return s.replace(/^the /,'');
+}
+function lev(a,b){
+  const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const cur=[i];
+    for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur; }
+  return prev[n];
+}
+function keysOf(ans){ return [norm(ans[0]), ...ans[2].map(norm)]; }
+function match(prompt, guess){
+  const g = norm(guess); if(!g) return null;
+  for(const ans of prompt.a) if(keysOf(ans).includes(g)) return ans;
+  let best=null, bd=9;
+  for(const ans of prompt.a) for(const k of keysOf(ans)){
+    if((k.match(/\d/)||[''])[0] !== (g.match(/\d/)||[''])[0]) continue;   // 1 John is not 2 John
+    const limit = k.length>=8 ? 2 : k.length>=5 ? 1 : 0;
+    const d = lev(g,k);
+    if(d<=limit && d<bd){ bd=d; best=ans; }
+  }
+  return best;
+}
+
+/* ---------- seeded daily pick ---------- */
+function rng(seedStr){
+  let h=1779033703^seedStr.length;
+  for(let i=0;i<seedStr.length;i++){ h=Math.imul(h^seedStr.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
+  let a=h>>>0;
+  return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+}
+function shuffled(arr, r){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- stage ---------- */
+const $ = id => document.getElementById(id);
+function buildStage(){
+  const robes=['#8c3b2e','#3f5b6e','#7a6a3a','#5d4a6b','#35604a','#9a5a2c','#6b2f3f','#2f4f66','#7d7044','#4a3f6b','#3c6657','#8a4a34'];
+  const skin=['#c68e5f','#b07a4e','#a56c43','#cf9d6c'], hair=['#2a1b12','#3a2a1c','#1f1410','#8d8478','#4a3423'];
+  const xs=[...Array(6)].map((_,i)=>62+i*47).concat([...Array(6)].map((_,i)=>423+i*47));
+  let figs='';
+  xs.forEach((x,i)=>{
+    const beard = i%3!==1;
+    figs += `<g class="fig" id="fig${i}"><g transform="translate(${x},0)">
+      <text class="tag" x="0" y="98" text-anchor="middle">${DISCIPLES[i]}</text>
+      <path class="robe" d="M-21,182 Q-22,142 -11,135 L11,135 Q22,142 21,182 Z" fill="${robes[i]}"/>
+      <path d="M-5,135 L0,150 L5,135 Z" fill="rgba(0,0,0,.25)"/>
+      <circle class="head" cx="0" cy="121" r="12" fill="${skin[i%4]}"/>
+      <path d="M-12,120 A12,12 0 0 1 12,120 Q0,${i%2?108:112} -12,120 Z" fill="${hair[i%5]}"/>
+      ${beard?`<path d="M-9,125 Q0,140 9,125 Q0,131 -9,125 Z" fill="${hair[i%5]}"/>`:''}
+    </g></g>`;
+  });
+  const cx=[96,184,272,360,448,536,624];
+  let candles='';
+  cx.forEach((x,i)=>{
+    candles += `<g class="candle" id="candle${i}">
+      <circle class="halo" cx="${x}" cy="150" r="30" fill="url(#halo)"/>
+      <path class="smoke" d="M${x},152 q-4,-8 0,-14 q4,-6 0,-12" stroke="#9b938a" stroke-width="1.5" fill="none"/>
+      <path class="flame" d="M${x},140 q-6,9 0,14 q6,-5 0,-14 Z" fill="#fff"/>
+      <rect class="wax" x="${x-4}" y="156" width="8" height="22" rx="2" fill="#efe3c6"/>
+      <rect x="${x-7}" y="176" width="14" height="4" rx="2" fill="#a8833f"/>
+    </g>`;
+  });
+  const win = x => `<path d="M${x},92 V52 a26,26 0 0 1 52,0 V92 Z" fill="#141c33" stroke="#3a2a1f" stroke-width="3"/>
+    <circle cx="${x+14}" cy="50" r="1.2" fill="#fff"/><circle cx="${x+36}" cy="62" r="1" fill="#fff"/><circle cx="${x+28}" cy="38" r=".9" fill="#fff"/>`;
+  $('stage').innerHTML = `<svg viewBox="0 0 720 262" role="img" aria-label="Twelve disciples seated at a long table lit by seven candles">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffe9ae" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9ae" stop-opacity="0"/></radialGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffd67a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd67a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a13"/><stop offset="1" stop-color="#1a0f0b"/></linearGradient>
+      <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d2"/><stop offset="1" stop-color="#b9a98a"/></linearGradient>
+    </defs>
+    <rect width="720" height="262" fill="url(#wall)"/>
+    ${win(140)}${win(334)}${win(528)}
+    <circle cx="360" cy="130" r="120" fill="url(#glow)"/>
+    ${figs}
+    <rect x="18" y="178" width="684" height="12" rx="3" fill="#f4ecdb"/>
+    <path d="M24,190 H696 V236 q-28,10 -56,0 t-56,0 t-56,0 t-56,0 t-56,0 t-56,0 t-56,0 t-56,0 t-56,0 t-56,0 t-56,0 t-56,0 Z" fill="url(#cloth)"/>
+    <rect x="0" y="246" width="720" height="16" fill="#120a07"/>
+    <ellipse cx="318" cy="176" rx="17" ry="6" fill="#b8793a"/><path d="M303,175 q15,-12 30,0" fill="#cf9550"/>
+    <path d="M396,160 h16 q0,10 -6,12 v5 h5 v2 h-14 v-2 h5 v-5 q-6,-2 -6,-12 Z" fill="#c9a24e"/>
+    ${candles}
+  </svg>`;
+}
+function setStage(state){
+  for(let i=0;i<12;i++){ const f=$('fig'+i); f.classList.toggle('active', state.asker===i); f.classList.toggle('dim', state.asker!=null && state.asker!==i); }
+  for(let i=0;i<ROUNDS;i++){
+    const c=$('candle'+i), r=state.results[i];
+    c.classList.toggle('cur', i===state.idx && !r);
+    c.classList.toggle('lit', !!r && r.tier>=0);
+    c.classList.toggle('miss', !!r && r.tier<0);
+    if(r && r.tier>=0) c.querySelector('.flame').setAttribute('fill', TIERS[r.tier].c);
+  }
+}
+
+/* ---------- game ---------- */
+let G = null, tick = null;
+const total = rs => rs.reduce((s,r)=> s + (r && r.tier>=0 ? TIERS[r.tier].p : 0), 0);
+function hud(){ $('score').textContent = G ? total(G.results) : 0; $('progress').textContent = G && G.idx<ROUNDS ? `prompt ${G.idx+1} of ${ROUNDS}` : 'of 700'; }
+
+function home(){
+  clearInterval(tick); G=null; hud(); setStage({asker:null, idx:-1, results:[]});
+  const d=today(), done=store.get('lst-'+d);
+  $('panel').innerHTML = `
+    <p class="lede">Seven prompts at the table. Each one has many right answers, and the obvious ones barely count.</p>
+    <ul class="how">
+      <li>⏳ ${SECONDS} seconds per prompt. Type any answer that fits. Wrong guesses cost nothing but time.</li>
+      <li>🕯️ Every answer lights a candle. The rarer your answer, the richer the flame.</li>
+      <li>✨ Each prompt hides one <b style="color:#fff6c2">Hidden Manna</b> answer worth the full 100.</li>
+    </ul>
+    <div class="tiers">${TIERS.map(t=>`<div><b>${t.e}</b>${t.n}<em>${t.p}</em></div>`).join('')}</div>
+    <div class="row">
+      <button id="bDaily">${done?'Replay today’s table':'Sit down for today’s table'}</button>
+      ${done?'<button class="ghost" id="bSeen">See today’s result</button>':''}
+      <button class="ghost" id="bFree">Practice (random)</button>
+    </div>
+    <p class="note">Proof of concept. Everyone gets the same seven prompts on the same day. Rarity tiers are hand-assigned placeholders; the real game would score them from how often players actually give each answer.</p>`;
+  $('bDaily').onclick=()=>start('daily');
+  $('bFree').onclick=()=>start('practice');
+  if(done) $('bSeen').onclick=()=>{ G=restore(d,done); results(); };
+}
+function pick(seed){
+  const r=rng(seed);
+  return {order: shuffled(PROMPTS.map((_,i)=>i), r).slice(0,ROUNDS), askers: shuffled([...Array(12).keys()], r).slice(0,ROUNDS)};
+}
+function restore(d, saved){ const p=pick('lst-'+d); return {mode:'daily', date:d, ...p, idx:ROUNDS, results:saved}; }
+function start(mode){
+  const d=today(), p=pick(mode==='daily' ? 'lst-'+d : 'free-'+Date.now()+Math.random());
+  G={mode, date:d, ...p, idx:0, results:[]};
+  ask();
+}
+function ask(){
+  const P=PROMPTS[G.order[G.idx]], who=G.askers[G.idx];
+  hud(); setStage({asker:who, idx:G.idx, results:G.results});
+  $('panel').innerHTML = `
+    <div class="asker"><span>${DISCIPLES[who]} asks</span><span id="secs">${SECONDS}s</span></div>
+    <div class="prompt">${P.q}</div><div class="ref">${P.ref}</div>
+    <div class="timer" id="timer"><i id="bar"></i></div>
+    <form id="f" autocomplete="off"><input type="text" id="in" placeholder="Type an answer" aria-label="Your answer" autocapitalize="off" autocorrect="off" spellcheck="false"><button>Answer</button></form>
+    <div class="msg" id="msg"></div>`;
+  const input=$('in'); input.focus();
+  const t0=performance.now();
+  clearInterval(tick);
+  tick=setInterval(()=>{
+    const left=SECONDS-(performance.now()-t0)/1000;
+    $('bar').style.transform=`scaleX(${Math.max(0,left/SECONDS)})`;
+    $('secs').textContent=Math.max(0,Math.ceil(left))+'s';
+    $('timer').classList.toggle('low', left<=7);
+    if(left<=0) settle(null, input.value);
+  },100);
+  $('f').onsubmit=e=>{
+    e.preventDefault();
+    const v=input.value.trim(); if(!v) return;
+    const hit=match(P, v);
+    if(hit) return settle(hit, v);
+    $('msg').className='msg bad'; $('msg').textContent=`“${v}” is not at this table. Try another.`;
+    input.value=''; input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake'); input.focus();
+  };
+}
+function settle(ans, typed){
+  clearInterval(tick);
+  const P=PROMPTS[G.order[G.idx]], who=G.askers[G.idx];
+  const r = ans ? {tier:ans[1], name:ans[0]} : {tier:-1, name:null};
+  G.results[G.idx]=r;
+  setStage({asker:who, idx:G.idx, results:G.results}); hud(); $('score').textContent=total(G.results);
+  if(r.tier===5){ const s=$('stage'); s.classList.remove('gasp'); void s.offsetWidth; s.classList.add('gasp'); }
+  const T = r.tier>=0 ? TIERS[r.tier] : null, last = G.idx===ROUNDS-1;
+  $('panel').innerHTML = `
+    <div class="asker"><span>${DISCIPLES[who]}</span><span>${P.ref}</span></div>
+    <div class="ref" style="margin-top:6px">${P.q}</div>
+    <div class="reveal">
+      <div class="emo">${T?T.e:MISS.e}</div>
+      <div><div class="t">${T? r.name : 'Out of time'}</div><div class="s">${T? T.n+' · “'+T.line+'”' : MISS.line}</div></div>
+      <div class="pts">+${T?T.p:0}</div>
+    </div>
+    <div class="row"><button id="next">${last?'See the table':'Next prompt'}</button></div>`;
+  $('next').focus();
+  $('next').onclick=()=>{ G.idx++; if(G.idx>=ROUNDS){ if(G.mode==='daily') store.set('lst-'+G.date, G.results); results(); } else ask(); };
+}
+function rankOf(s){
+  return s>=700?'Seven for seven. Hidden Manna at every seat.':s>=600?'Scribe of the Kingdom':s>=450?'Berean':s>=300?'Faithful Servant':s>=150?'Guest at the Table':'Crumbs from the Table';
+}
+function results(){
+  clearInterval(tick);
+  const s=total(G.results); hud(); $('score').textContent=s; $('progress').textContent='of 700';
+  setStage({asker:null, idx:-1, results:G.results});
+  const grid=G.results.map(r=> r.tier>=0 ? TIERS[r.tier].e : MISS.e).join('');
+  const share=`Last Supper Trivia${G.mode==='daily'?' · '+G.date:' · practice'}\n${grid}\n${s}/700 · ${rankOf(s)}`;
+  const items=G.order.map((pi,i)=>{
+    const P=PROMPTS[pi], r=G.results[i], manna=P.a.find(a=>a[1]===5)[0];
+    const byTier=TIERS.map((t,ti)=>{ const l=P.a.filter(a=>a[1]===ti).map(a=>a[0]); return l.length?`${t.e} <b>${t.n}:</b> ${l.join(', ')}`:''; }).filter(Boolean).join('<br>');
+    return `<div class="item">
+      <div class="q">${i+1}. ${P.q} <span style="opacity:.7">(${P.ref})</span></div>
+      <div class="a"><span>${r.tier>=0? TIERS[r.tier].e+' '+r.name : MISS.e+' No answer'}</span><b>+${r.tier>=0?TIERS[r.tier].p:0}</b></div>
+      <div class="m">${r.tier===5?'You found the hidden manna.':'Hidden manna: <i>'+manna+'</i>'}</div>
+      <details><summary>All accepted answers</summary><p>${byTier}</p></details>
+    </div>`;
+  }).join('');
+  $('panel').innerHTML = `
+    <div class="res-head"><div><div class="asker"><span>${G.mode==='daily'?'Today’s table · '+G.date:'Practice table'}</span></div><div class="rank">${rankOf(s)}</div></div>
+      <div class="big">${s}<small>/700</small></div></div>
+    <div class="grid" aria-label="Your seven results">${grid}</div>
+    <div class="row"><button id="share">Copy result</button><button class="ghost" id="again">Practice round</button><button class="ghost" id="back">Home</button></div>
+    <div class="msg" id="msg"></div>
+    ${items}`;
+  $('share').onclick=async()=>{
+    try{ await navigator.clipboard.writeText(share); $('msg').textContent='Copied. Paste it to a friend.'; }
+    catch(e){ $('msg').innerHTML='<textarea readonly rows="3" style="width:100%;background:#150d09;color:#f3e9d6;border:1px solid #4a3324;border-radius:8px;padding:8px">'+share+'</textarea>'; }
+  };
+  $('again').onclick=()=>start('practice');
+  $('back').onclick=home;
+}
+
+buildStage(); home();
+</script>
+</body>
+</html>
