@@ -1,5 +1,5 @@
 // Simulated players for the party server. Start the server with short timers first:
-//   npx wrangler dev --port 8787 --var FUSE_MIN_MS:400 --var FUSE_MAX_MS:700 --var FUSE_FLOOR_MS:300 --var BREAK_MS:150
+//   npx wrangler dev --port 8787 --var FUSE_MIN_MS:400 --var FUSE_MAX_MS:700 --var FUSE_FLOOR_MS:300 --var BREAK_MS:150 --var READ_MS:0
 // then: node test/sim.mjs
 import { PROMPTS } from "../src/prompts.js";
 
@@ -78,13 +78,17 @@ async function game(mode, n, stall) {
   await back.connect(); ps[n - 1] = back; await sleep(100);
   check(back.state.me === seatBefore, "returning player gets the same seat");
 
+  let seenPassage = false;
+  const watch = setInterval(() => { const ev = host.state?.ev; if (ev?.passage?.text && ev.passage.ref && ev.passage.text.length <= 140) seenPassage = true; }, 15);
   const t0 = Date.now();
   while (host.state.phase !== "over" && Date.now() - t0 < (Number(process.env.TIMEOUT_MS) || 90000)) await sleep(50);
+  clearInterval(watch);
   const end = host.state;
   check(end.phase === "over", "game finished");
   if (mode === "elimination") check(end.players.filter((x) => !x.out).length === 1, "one player left standing");
   else check(end.round === 5, "points game ran 4 rounds, round counter " + end.round);
   check(end.players.some((x) => x.score > 0), "someone scored");
+  check(seenPassage, "a passage quote arrived when a prompt ended");
   console.log("  scores:", end.players.map((x) => `${x.name}:${x.score}${x.out ? "(out)" : ""}`).join(" "));
 
   host.send({ t: "again" }); await sleep(100);
