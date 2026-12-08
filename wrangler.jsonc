@@ -1,0 +1,10 @@
+{
+  "name": "last-supper-trivia",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  // Static files (solo game and party client). Anything not found here goes to the Worker.
+  "assets": { "directory": "./public" },
+  // One Room object per four-letter table code.
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
 <title>Last Supper Trivia — POC</title>
 <style>
   :root{
@@ -68,6 +69,7 @@
     padding:13px 18px;cursor:pointer
   }
   button.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+  a.partylink{font:600 15px var(--sans);color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:13px 18px;text-decoration:none}
   button:focus-visible, input:focus-visible, summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
   .msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--dim)}
   .msg.bad{color:var(--bad)}
@@ -301,6 +303,7 @@ function home(){
       <button id="bDaily">${done?'Replay today’s table':'Sit down for today’s table'}</button>
       ${done?'<button class="ghost" id="bSeen">See today’s result</button>':''}
       <button class="ghost" id="bFree">Practice (random)</button>
+      <a class="ghost partylink" href="party.html">Pass the Cup (party mode)</a>
     </div>
     <p class="note">Proof of concept. Everyone gets the same seven prompts on the same day. Rarity tiers are hand-assigned placeholders; the real game would score them from how often players actually give each answer.</p>`;
   $('bDaily').onclick=()=>start('daily');

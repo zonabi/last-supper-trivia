@@ -2,7 +2,7 @@
 
 A daily Christian Bible trivia game in the "rare answer" format that Krillion made popular: open-ended prompts with many right answers, where the obvious answer scores almost nothing.
 
-Open `index.html` in a browser to play the demo. It is one self-contained file with no build step and no dependencies.
+The solo game is `public/index.html`, one self-contained file. The party mode (`public/party.html` plus the server in `src/`) is described at the end of this document and in the README.
 
 ## The format we are borrowing
 
@@ -64,3 +64,27 @@ Prompt bank (9): the twelve disciples, New Testament books, plagues of Egypt, so
 5. Commission the stage art and per-disciple reactions.
 6. Add streaks, an archive, and themed packs (Advent, Holy Week, Women of the Bible, Parables).
 7. Party mode: "pass the cup" around the table for church small groups and youth nights.
+
+## Party mode: Pass the Cup (phase 1 built)
+
+Private rooms for 2 to 12 players, running on a Cloudflare Worker with one Durable Object per table.
+
+Built and tested locally:
+
+- Four-letter table codes, join by code or invite link, pick any open seat.
+- Host controls: game mode, number of prompts or candles, remove a player, start, play again. Host moves to the next player if the host leaves.
+- Shared prompt, turn order by seat, answers usable once, hidden fuse of 10 to 30 seconds with the 8-second floor on late passes.
+- Points mode (default) and elimination mode.
+- Answers checked on the server; unused answers never reach a phone until a round ends.
+- A dropped player keeps their seat mid-game and reclaims it on return. Empty rooms are deleted.
+- One responsive page for phone, tablet and laptop.
+
+Decided: public rooms are parked; hosting moves to Cloudflare; accounts are planned but never required to play.
+
+Not built yet:
+
+- Deploy to Cloudflare (needs an account).
+- Party prompt bank: only three prompts have 25 or more answers. Small prompts work but clear quickly at a full table.
+- Phase 2 hardening: name word filter, seat hold timeout for players who never return, load test on real phones.
+- Table animations beyond the cup and the pop shake, sound, QR code for joining.
+- Optional accounts, streaks and leaderboards.
