@@ -2,10 +2,16 @@
 
 A Bible trivia game where the rarer your answer, the more it scores.
 
-- **Solo daily table** (`public/index.html`): seven open-ended prompts, 25 seconds each. Live demo of the solo game: https://zonabi.github.io/last-supper-trivia/
-- **Pass the Cup** (`public/party.html`): party mode for 2 to 12 players in a private room. Each player takes a seat at the table and names an answer nobody has said yet before a hidden fuse runs out.
+**Play it:** https://last-supper-trivia.zonabi.workers.dev
 
-See [PLAN.md](PLAN.md) for the design and next steps.
+- **Solo daily table** ([play](https://last-supper-trivia.zonabi.workers.dev), `public/index.html`): seven open-ended prompts, 25 seconds each.
+- **Pass the Cup** ([play](https://last-supper-trivia.zonabi.workers.dev/party.html), `public/party.html`): party mode for 2 to 12 players in a private room. Each player takes a seat at the table and names an answer nobody has said yet before a hidden fuse runs out.
+
+Where to read next:
+
+- [HANDOFF.md](HANDOFF.md): current status, what is verified, and what to do next. Start here when picking the project back up.
+- [PLAN.md](PLAN.md): game design, decisions and roadmap.
+- [CLAUDE.md](CLAUDE.md): working rules for AI coding sessions in this repo.
 
 ## Layout
 
@@ -15,9 +21,12 @@ See [PLAN.md](PLAN.md) for the design and next steps.
 | `src/worker.js` | Cloudflare Worker and the `Room` Durable Object (one per table code). The room is the referee: seats, turn order, hidden fuse, scoring |
 | `src/prompts.js` | Party prompt bank. Server-only, so answers are not in the page |
 | `src/match.js` | Answer matching: aliases and typo tolerance |
-| `test/sim.mjs` | Simulated players that run full games against a local server |
+| `test/sim.mjs` | Simulated players that run full games against a local or live server |
+| `index.html` (repo root) | Redirect only. Sends the old GitHub Pages address to the live site |
 
 ## Run locally
+
+Needs Node 22.12 or newer (Wrangler's minimum). With nvm: `nvm install 22`, or `nvm use` in this folder.
 
 ```
 npm install
@@ -33,12 +42,14 @@ npx wrangler dev --port 8787 --var FUSE_MIN_MS:400 --var FUSE_MAX_MS:700 --var F
 npm test
 ```
 
+`npm run test:live` runs the same games against the deployed site. It takes about eight minutes because the live fuses are the real 10 to 30 seconds.
+
 ## Deploy
 
-Needs a Cloudflare account (the free Workers plan is enough).
+The site runs on Cloudflare Workers (free plan) at `last-supper-trivia.zonabi.workers.dev`. Deploys are manual: merging to `main` does not publish anything.
 
 ```
-npx wrangler login
+npx wrangler login   # once per machine
 npm run deploy
 ```
 

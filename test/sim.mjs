@@ -79,7 +79,7 @@ async function game(mode, n, stall) {
   check(back.state.me === seatBefore, "returning player gets the same seat");
 
   const t0 = Date.now();
-  while (host.state.phase !== "over" && Date.now() - t0 < 90000) await sleep(50);
+  while (host.state.phase !== "over" && Date.now() - t0 < (Number(process.env.TIMEOUT_MS) || 90000)) await sleep(50);
   const end = host.state;
   check(end.phase === "over", "game finished");
   if (mode === "elimination") check(end.players.filter((x) => !x.out).length === 1, "one player left standing");

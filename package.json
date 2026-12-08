@@ -5,9 +5,13 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node test/sim.mjs"
+    "test": "node test/sim.mjs",
+    "test:live": "BASE=https://last-supper-trivia.zonabi.workers.dev TIMEOUT_MS=400000 node test/sim.mjs"
   },
   "devDependencies": {
     "wrangler": "^4"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }

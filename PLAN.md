@@ -65,11 +65,11 @@ Prompt bank (9): the twelve disciples, New Testament books, plagues of Egypt, so
 6. Add streaks, an archive, and themed packs (Advent, Holy Week, Women of the Bible, Parables).
 7. Party mode: "pass the cup" around the table for church small groups and youth nights.
 
-## Party mode: Pass the Cup (phase 1 built)
+## Party mode: Pass the Cup (phase 1 built and deployed)
 
-Private rooms for 2 to 12 players, running on a Cloudflare Worker with one Durable Object per table.
+Private rooms for 2 to 12 players, running on a Cloudflare Worker with one Durable Object per table. Live at https://last-supper-trivia.zonabi.workers.dev/party.html since December 7, 2026.
 
-Built and tested locally:
+Built:
 
 - Four-letter table codes, join by code or invite link, pick any open seat.
 - Host controls: game mode, number of prompts or candles, remove a player, start, play again. Host moves to the next player if the host leaves.
@@ -83,7 +83,6 @@ Decided: public rooms are parked; hosting moves to Cloudflare; accounts are plan
 
 Not built yet:
 
-- Deploy to Cloudflare (needs an account).
 - Party prompt bank: only three prompts have 25 or more answers. Small prompts work but clear quickly at a full table.
 - Phase 2 hardening: name word filter, seat hold timeout for players who never return, load test on real phones.
 - Table animations beyond the cup and the pop shake, sound, QR code for joining.
