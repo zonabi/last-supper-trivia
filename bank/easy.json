@@ -1,0 +1,227 @@
+[
+  {
+    "id": "twelve-disciples",
+    "q": "Name one of the twelve disciples.",
+    "ref": "Matthew 10:2–4",
+    "tradition": "protestant-66",
+    "sources": [
+      "Matthew 10:2-4",
+      "Mark 3:16-19",
+      "Luke 6:13-16",
+      "Acts 1:13"
+    ],
+    "passage": {
+      "ref": "Mark 3:14",
+      "text": "He appointed twelve, that they might be with him, and that he might send them out to preach",
+      "translation": "WEB",
+      "excerpt": false,
+      "source": "https://ebible.org/engwebu/MRK03.htm",
+      "verified": "2026-12-07"
+    },
+    "review": {
+      "status": "draft",
+      "by": "",
+      "date": "",
+      "notes": "The four lists differ on one name: Matthew and Mark have Thaddaeus where Luke and Acts have Judas son of James. Treated as one person here, the traditional reading."
+    },
+    "answers": [
+      {"name":"Peter","tier":0,"aliases":["simon peter","simon","cephas"]},
+      {"name":"John","tier":0,"aliases":[]},
+      {"name":"Judas Iscariot","tier":0,"aliases":["judas"]},
+      {"name":"Matthew","tier":1,"aliases":["levi"]},
+      {"name":"James, son of Zebedee","tier":1,"aliases":["james","james the greater"]},
+      {"name":"Thomas","tier":1,"aliases":["didymus","doubting thomas"]},
+      {"name":"Andrew","tier":2,"aliases":[]},
+      {"name":"Philip","tier":2,"aliases":[]},
+      {"name":"Bartholomew","tier":3,"aliases":["nathanael","nathaniel"]},
+      {"name":"Simon the Zealot","tier":4,"aliases":["simon zealot","simon the canaanite","simon the cananaean"]},
+      {"name":"Thaddaeus","tier":4,"aliases":["thaddeus","jude","judas son of james","lebbaeus"]},
+      {"name":"James, son of Alphaeus","tier":5,"aliases":["james the less","james the lesser","james the younger"]}
+    ]
+  },
+  {
+    "id": "new-testament-books",
+    "q": "Name a book of the New Testament.",
+    "ref": "27 books",
+    "tradition": "protestant-66",
+    "sources": [
+      "Protestant canon: 27 books"
+    ],
+    "passage": {
+      "ref": "2 Timothy 3:16",
+      "text": "Every Scripture is God-breathed and profitable for teaching, for reproof, for correction, and for instruction in righteousness,",
+      "translation": "WEB",
+      "excerpt": false,
+      "source": "https://ebible.org/engwebu/2TI03.htm",
+      "verified": "2026-12-07"
+    },
+    "review": {
+      "status": "draft",
+      "by": "",
+      "date": "",
+      "notes": ""
+    },
+    "answers": [
+      {"name":"Matthew","tier":0,"aliases":[]},
+      {"name":"Mark","tier":0,"aliases":[]},
+      {"name":"Luke","tier":0,"aliases":[]},
+      {"name":"John","tier":0,"aliases":[]},
+      {"name":"Acts","tier":0,"aliases":["acts of the apostles"]},
+      {"name":"Romans","tier":0,"aliases":[]},
+      {"name":"Revelation","tier":0,"aliases":["revelations","apocalypse"]},
+      {"name":"1 Corinthians","tier":1,"aliases":[]},
+      {"name":"2 Corinthians","tier":1,"aliases":[]},
+      {"name":"Galatians","tier":1,"aliases":[]},
+      {"name":"Ephesians","tier":1,"aliases":[]},
+      {"name":"Hebrews","tier":1,"aliases":[]},
+      {"name":"James","tier":1,"aliases":[]},
+      {"name":"Philippians","tier":2,"aliases":[]},
+      {"name":"Colossians","tier":2,"aliases":[]},
+      {"name":"1 Thessalonians","tier":2,"aliases":[]},
+      {"name":"1 Timothy","tier":2,"aliases":[]},
+      {"name":"1 Peter","tier":2,"aliases":[]},
+      {"name":"1 John","tier":2,"aliases":[]},
+      {"name":"2 Thessalonians","tier":3,"aliases":[]},
+      {"name":"2 Timothy","tier":3,"aliases":[]},
+      {"name":"Titus","tier":3,"aliases":[]},
+      {"name":"2 Peter","tier":3,"aliases":[]},
+      {"name":"Jude","tier":3,"aliases":[]},
+      {"name":"Philemon","tier":4,"aliases":[]},
+      {"name":"2 John","tier":4,"aliases":[]},
+      {"name":"3 John","tier":5,"aliases":[]}
+    ]
+  },
+  {
+    "id": "old-testament-books",
+    "q": "Name a book of the Old Testament.",
+    "ref": "39 books",
+    "tradition": "protestant-66",
+    "sources": [
+      "Protestant canon: 39 books"
+    ],
+    "passage": {
+      "ref": "Psalm 119:105",
+      "text": "Your word is a lamp to my feet, and a light for my path.",
+      "translation": "WEB",
+      "excerpt": false,
+      "source": "https://ebible.org/engwebu/PSA119.htm",
+      "verified": "2026-12-07"
+    },
+    "review": {
+      "status": "draft",
+      "by": "",
+      "date": "",
+      "notes": "Catholic and Orthodox Old Testaments include further books; out of scope until another tradition is added."
+    },
+    "answers": [
+      {"name":"Genesis","tier":0,"aliases":[]},
+      {"name":"Exodus","tier":0,"aliases":[]},
+      {"name":"Psalms","tier":0,"aliases":["psalm"]},
+      {"name":"Proverbs","tier":0,"aliases":[]},
+      {"name":"Isaiah","tier":1,"aliases":[]},
+      {"name":"Daniel","tier":1,"aliases":[]},
+      {"name":"Job","tier":1,"aliases":[]},
+      {"name":"Ruth","tier":1,"aliases":[]},
+      {"name":"Esther","tier":1,"aliases":[]},
+      {"name":"Jonah","tier":1,"aliases":[]},
+      {"name":"Joshua","tier":1,"aliases":[]},
+      {"name":"Judges","tier":1,"aliases":[]},
+      {"name":"Leviticus","tier":2,"aliases":[]},
+      {"name":"Numbers","tier":2,"aliases":[]},
+      {"name":"Deuteronomy","tier":2,"aliases":[]},
+      {"name":"1 Samuel","tier":2,"aliases":[]},
+      {"name":"2 Samuel","tier":2,"aliases":[]},
+      {"name":"1 Kings","tier":2,"aliases":[]},
+      {"name":"2 Kings","tier":2,"aliases":[]},
+      {"name":"Jeremiah","tier":2,"aliases":[]},
+      {"name":"Ezekiel","tier":2,"aliases":[]},
+      {"name":"Ecclesiastes","tier":2,"aliases":[]},
+      {"name":"1 Chronicles","tier":3,"aliases":[]},
+      {"name":"2 Chronicles","tier":3,"aliases":[]},
+      {"name":"Ezra","tier":3,"aliases":[]},
+      {"name":"Nehemiah","tier":3,"aliases":[]},
+      {"name":"Song of Solomon","tier":3,"aliases":["song of songs","canticles","song of song"]},
+      {"name":"Lamentations","tier":3,"aliases":[]},
+      {"name":"Hosea","tier":3,"aliases":[]},
+      {"name":"Joel","tier":3,"aliases":[]},
+      {"name":"Amos","tier":3,"aliases":[]},
+      {"name":"Micah","tier":3,"aliases":[]},
+      {"name":"Malachi","tier":3,"aliases":[]},
+      {"name":"Zechariah","tier":3,"aliases":[]},
+      {"name":"Habakkuk","tier":4,"aliases":["habakuk","habbakuk"]},
+      {"name":"Zephaniah","tier":4,"aliases":[]},
+      {"name":"Haggai","tier":4,"aliases":[]},
+      {"name":"Obadiah","tier":4,"aliases":[]},
+      {"name":"Nahum","tier":5,"aliases":[]}
+    ]
+  },
+  {
+    "id": "plagues-of-egypt",
+    "q": "Name one of the ten plagues of Egypt.",
+    "ref": "Exodus 7–12",
+    "tradition": "protestant-66",
+    "sources": [
+      "Exodus 7:14-12:30"
+    ],
+    "passage": {
+      "ref": "Exodus 12:13",
+      "text": "When I see the blood, I will pass over you.",
+      "translation": "WEB",
+      "excerpt": true,
+      "source": "https://ebible.org/engwebu/EXO12.htm",
+      "verified": "2026-12-07"
+    },
+    "review": {
+      "status": "draft",
+      "by": "",
+      "date": "",
+      "notes": "Third plague is 'gnats' in most modern translations and 'lice' in the KJV; both accepted."
+    },
+    "answers": [
+      {"name":"Frogs","tier":0,"aliases":["frog"]},
+      {"name":"Locusts","tier":0,"aliases":["locust"]},
+      {"name":"Water turned to blood","tier":1,"aliases":["blood","water to blood","water into blood","nile to blood","river of blood","river to blood"]},
+      {"name":"Death of the firstborn","tier":1,"aliases":["firstborn","first born","death of firstborn","death of the first born","death of first born","killing of the firstborn"]},
+      {"name":"Darkness","tier":2,"aliases":["dark","three days of darkness"]},
+      {"name":"Hail","tier":2,"aliases":["hailstorm","hail and fire","fire and hail","thunder and hail"]},
+      {"name":"Boils","tier":3,"aliases":["boil","sores","boils and sores"]},
+      {"name":"Flies","tier":3,"aliases":["fly","swarms of flies","swarm of flies"]},
+      {"name":"Gnats","tier":4,"aliases":["gnat","lice"]},
+      {"name":"Pestilence on livestock","tier":5,"aliases":["livestock","pestilence","death of livestock","diseased livestock","livestock disease","murrain","cattle","death of cattle"]}
+    ]
+  },
+  {
+    "id": "fruit-of-the-spirit",
+    "q": "Name a fruit of the Spirit.",
+    "ref": "Galatians 5:22–23",
+    "tradition": "protestant-66",
+    "sources": [
+      "Galatians 5:22-23"
+    ],
+    "passage": {
+      "ref": "Galatians 5:22",
+      "text": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith,",
+      "translation": "WEB",
+      "excerpt": false,
+      "source": "https://ebible.org/engwebu/GAL05.htm",
+      "verified": "2026-12-07"
+    },
+    "review": {
+      "status": "draft",
+      "by": "",
+      "date": "",
+      "notes": "WEB reads 'faith' with a footnote 'or, faithfulness'. Both accepted; display name is Faithfulness, as in most modern translations."
+    },
+    "answers": [
+      {"name":"Love","tier":0,"aliases":[]},
+      {"name":"Joy","tier":0,"aliases":[]},
+      {"name":"Peace","tier":0,"aliases":[]},
+      {"name":"Patience","tier":1,"aliases":["longsuffering","long suffering","forbearance"]},
+      {"name":"Kindness","tier":1,"aliases":[]},
+      {"name":"Goodness","tier":2,"aliases":[]},
+      {"name":"Faithfulness","tier":3,"aliases":["faith"]},
+      {"name":"Gentleness","tier":4,"aliases":["meekness"]},
+      {"name":"Self-control","tier":5,"aliases":["selfcontrol","temperance"]}
+    ]
+  }
+]

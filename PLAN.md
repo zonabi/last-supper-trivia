@@ -87,3 +87,11 @@ Not built yet:
 - Phase 2 hardening: name word filter, seat hold timeout for players who never return, load test on real phones.
 - Table animations beyond the cup and the pop shake, sound, QR code for joining.
 - Optional accounts, streaks and leaderboards.
+
+## Question bank and passage quotes
+
+- Prompts live in `bank/easy.json`, `bank/medium.json` and `bank/hard.json`. Difficulty is how hard it is to give any correct answer; rarity tiers within a prompt are unchanged.
+- Every prompt carries one short scripture quote, shown when the prompt ends, so play includes a moment of reading.
+- Quotes use the World English Bible because it is in the public domain. Copyrighted translations are not used.
+- A prompt moves from `draft` to `researched` to `reviewed`. Only a person sets `reviewed`.
+- The rules and the repeatable audit routine are in `bank/README.md`; each audit is recorded in `bank/AUDIT-LOG.md`.

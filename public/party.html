@@ -91,6 +91,8 @@
   .banner .e{font-size:22px}
   .banner.pop{border-color:var(--bad)}
   .banner small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+  .banner .verse{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--serif);font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .banner .verse cite{display:block;font:500 11.5px var(--sans);letter-spacing:.5px;color:var(--gold);font-style:normal;margin-top:3px}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#1b100b}
   .note{font-size:12px;color:var(--dim);margin-top:12px;line-height:1.5}
@@ -255,6 +257,11 @@ function drawBanner(){
     const f=$('fig'+ev.seat); f.classList.remove('pop'); void f.getBBox(); f.classList.add('pop');
     const rev=ev.reveal.map(r=>`${TIERS[r.tier].e} ${esc(r.name)}`).join(', ');
     el.innerHTML=`<span class="e">💥</span><div>The fuse ran out on <b>${esc(nameOf(ev.seat))}</b>${ev.out?', who is out':''}.<small>${rev?'Still on the table: '+rev:''}</small></div>`;
+  }
+  if(ev.passage&&el.firstElementChild){
+    const v=document.createElement('span'); v.className='verse';
+    v.innerHTML=`\u201c${esc(ev.passage.text)}\u201d<cite>${esc(ev.passage.ref)} · ${esc(ev.passage.translation||'')}</cite>`;
+    el.lastElementChild.appendChild(v);
   }
 }
 function drawChips(){

@@ -6,7 +6,10 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "test": "node test/sim.mjs",
-    "test:live": "BASE=https://last-supper-trivia.zonabi.workers.dev TIMEOUT_MS=400000 node test/sim.mjs"
+    "test:live": "BASE=https://last-supper-trivia.zonabi.workers.dev TIMEOUT_MS=400000 node test/sim.mjs",
+    "audit": "node tools/audit-bank.mjs",
+    "build:bank": "node tools/audit-bank.mjs && node tools/build-bank.mjs",
+    "dev:test": "wrangler dev --port 8787 --var FUSE_MIN_MS:400 --var FUSE_MAX_MS:700 --var FUSE_FLOOR_MS:300 --var BREAK_MS:150 --var READ_MS:0"
   },
   "devDependencies": {
     "wrangler": "^4"

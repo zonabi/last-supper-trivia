@@ -1,6 +1,6 @@
 # Handoff
 
-Status as of December 7, 2026. Update this file at the end of each work session so the next person, or the next AI session, can pick up without the chat history.
+Status as of December 7, 2026 (question bank added the same day). Update this file at the end of each work session so the next person, or the next AI session, can pick up without the chat history.
 
 ## Where things are
 
@@ -17,6 +17,9 @@ Status as of December 7, 2026. Update this file at the end of each work session 
 
 - **Solo daily table** (`public/index.html`). Seven prompts a day picked by date, 25 seconds each, six rarity tiers, share text. One self-contained file; its answers are in the page.
 - **Pass the Cup** (`public/party.html`, `src/`). Private rooms for 2 to 12 players with four-letter codes. Points mode (default) and elimination mode. The server checks answers and owns the hidden fuse. Dropped players keep their seat mid-game.
+
+- **Question bank** (`bank/`). Ten prompts in Easy (5), Medium (3) and Hard (2) files, each with a verified World English Bible passage quote. `npm run audit` checks the bank; `npm run build:bank` generates the server's prompt file. Party mode shows the passage when a prompt ends. All ten answer lists are still `draft`: see `bank/AUDIT-LOG.md`.
+- **Art direction** ([design canvas](https://claude.ai/artifact/5fmKVYWtbYF7M1PGbUqBzU), private to zonabi). Three directions to choose between: Stained Glass, Paper Cut, Linocut Print. The game still uses placeholder art.
 
 ## What has been verified
 
@@ -49,7 +52,10 @@ Each game also confirmed host-only start, no seat stealing, a dropped player ret
 nvm use              # Node 22.12 or newer; Wrangler refuses older versions
 npm install
 npm run dev          # http://localhost:8787
-npm test             # needs a dev server started with short timers; see README
+npm run dev:test     # dev server with short timers, for the simulated games
+npm test             # run in a second terminal while dev:test is running
+npm run audit        # check the question bank
+npm run build:bank   # regenerate src/prompts.js after editing bank/*.json
 npm run test:live    # same games against production, about eight minutes
 npm run deploy       # publishes to Cloudflare; run `npx wrangler login` once per machine
 ```
@@ -69,7 +75,10 @@ Deploys are manual. Merging to `main` publishes nothing. Cloudflare can deploy o
 ## Next steps, in suggested order
 
 1. **Playtest with real people.** Four to twelve players on real phones. Note every answer the game wrongly rejects, and whether 10 to 30 seconds feels right.
-2. **Party prompt bank.** Only three of ten prompts have 25 or more answers, so most clear in under two laps of a full table. Draft about 20 large prompts. Every answer list needs a scripture reference and a review by someone with strong Bible knowledge.
+2. **Grow and audit the bank.** Run the research pass in `bank/README.md` on the ten draft prompts, then add prompts toward about 20 per bank. Only three prompts have 25 or more answers, so most clear in under two laps of a full table. A person with strong Bible knowledge marks each prompt `reviewed`.
+   - Then: a difficulty setting for the host, and a difficulty mix for the solo daily table.
+   - Passage quotes appear in party mode only. The solo page needs them too.
+   - Pick an art direction from the design canvas and replace the placeholder art.
 3. **Phase 2 hardening.** Word filter for display names; time limit on held seats for players who never return; skip or shorten the fuse for a disconnected player's turn; a load test with many rooms.
 4. **Room experience.** QR code for joining, sound, table animations beyond the cup and the pop shake, a watch-only big-screen view if groups ask for it.
 5. **One source for prompts.** The solo page carries its own copy of the prompt lists and matching code; the party server has another in `src/`. Changing a prompt means editing both until they are unified.

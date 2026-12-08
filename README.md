@@ -19,7 +19,9 @@ Where to read next:
 | --- | --- |
 | `public/` | Static pages served as-is: the solo game and the party client |
 | `src/worker.js` | Cloudflare Worker and the `Room` Durable Object (one per table code). The room is the referee: seats, turn order, hidden fuse, scoring |
-| `src/prompts.js` | Party prompt bank. Server-only, so answers are not in the page |
+| `bank/` | The question bank: Easy, Medium and Hard prompt files, the rules for writing and auditing them ([bank/README.md](bank/README.md)), and the audit log |
+| `tools/` | `audit-bank.mjs` checks the bank; `build-bank.mjs` generates `src/prompts.js` from it |
+| `src/prompts.js` | Generated from the bank. Server-only, so answers are not in the page |
 | `src/match.js` | Answer matching: aliases and typo tolerance |
 | `test/sim.mjs` | Simulated players that run full games against a local or live server |
 | `index.html` (repo root) | Redirect only. Sends the old GitHub Pages address to the live site |
@@ -38,7 +40,7 @@ Open the page in two or more browser windows to play against yourself.
 To run the simulated games, start the server with short timers in one terminal and the test in another:
 
 ```
-npx wrangler dev --port 8787 --var FUSE_MIN_MS:400 --var FUSE_MAX_MS:700 --var FUSE_FLOOR_MS:300 --var BREAK_MS:150
+npm run dev:test
 npm test
 ```
 

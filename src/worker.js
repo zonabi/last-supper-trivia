@@ -50,6 +50,7 @@ export class Room extends DurableObject {
       fuseMax: Number(env.FUSE_MAX_MS) || 30000,
       fuseFloor: Number(env.FUSE_FLOOR_MS) || 8000, // a pass with less than this left resets to it
       breakMs: Number(env.BREAK_MS) || 4000,        // pause between prompts
+      readMs: env.READ_MS !== undefined ? Number(env.READ_MS) : 3500, // extra pause when a passage is shown
     };
     ctx.blockConcurrencyWhile(async () => { this.s = (await ctx.storage.get("s")) ?? null; });
   }
@@ -275,6 +276,9 @@ export class Room extends DurableObject {
 
   async endPrompt(fromSeat) {
     const s = this.s;
+    // The prompt that just ended brings its passage along for players to read.
+    const passage = this.prompt().passage ?? null;
+    if (s.ev) s.ev.passage = passage;
     s.round++;
     const over = s.settings.mode === "elimination" ? this.inPlay().length <= 1 : s.round > s.settings.rounds;
     if (over) {
@@ -285,7 +289,7 @@ export class Room extends DurableObject {
     s.pi++;
     if (s.pi >= s.order.length) { s.order = shuffle(s.order); s.pi = 0; }
     Object.assign(s, { used: [], step: "break", turnSeat: this.nextSeat(fromSeat) });
-    await this.ctx.storage.setAlarm(Date.now() + this.cfg.breakMs);
+    await this.ctx.storage.setAlarm(Date.now() + this.cfg.breakMs + (passage ? this.cfg.readMs : 0));
   }
 
   async alarm() {

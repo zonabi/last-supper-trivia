@@ -1,0 +1,140 @@
+[
+  {
+    "id": "sons-of-jacob",
+    "q": "Name one of the twelve sons of Jacob.",
+    "ref": "Genesis 35:23–26",
+    "tradition": "protestant-66",
+    "sources": [
+      "Genesis 35:23-26",
+      "Genesis 49:1-28"
+    ],
+    "passage": {
+      "ref": "Genesis 49:28",
+      "text": "He blessed everyone according to his own blessing.",
+      "translation": "WEB",
+      "excerpt": true,
+      "source": "https://ebible.org/engwebu/GEN49.htm",
+      "verified": "2026-12-07"
+    },
+    "review": {
+      "status": "draft",
+      "by": "",
+      "date": "",
+      "notes": ""
+    },
+    "answers": [
+      {"name":"Joseph","tier":0,"aliases":[]},
+      {"name":"Benjamin","tier":0,"aliases":[]},
+      {"name":"Judah","tier":1,"aliases":[]},
+      {"name":"Levi","tier":1,"aliases":[]},
+      {"name":"Reuben","tier":2,"aliases":["ruben"]},
+      {"name":"Simeon","tier":2,"aliases":[]},
+      {"name":"Dan","tier":3,"aliases":[]},
+      {"name":"Gad","tier":3,"aliases":[]},
+      {"name":"Asher","tier":3,"aliases":[]},
+      {"name":"Naphtali","tier":4,"aliases":[]},
+      {"name":"Zebulun","tier":4,"aliases":["zebulon"]},
+      {"name":"Issachar","tier":5,"aliases":[]}
+    ]
+  },
+  {
+    "id": "kings-of-israel-and-judah",
+    "q": "Name a king of Israel or Judah.",
+    "ref": "1 Samuel – 2 Kings",
+    "tradition": "protestant-66",
+    "sources": [
+      "1 Samuel 9 - 2 Kings 25",
+      "1 Chronicles 10 - 2 Chronicles 36"
+    ],
+    "passage": {
+      "ref": "1 Samuel 16:7",
+      "text": "For man looks at the outward appearance, but the LORD looks at the heart.",
+      "translation": "WEB",
+      "excerpt": true,
+      "source": "https://ebible.org/engwebu/1SA16.htm",
+      "verified": "2026-12-07"
+    },
+    "review": {
+      "status": "draft",
+      "by": "",
+      "date": "",
+      "notes": "Needs careful review. Several names are shared by two kings (Jeroboam, Ahaziah, Jehoram, Jehoash, Jehoahaz) and count once. Queen Athaliah and the rival claimant Tibni are excluded. Ish-bosheth is included."
+    },
+    "answers": [
+      {"name":"David","tier":0,"aliases":[]},
+      {"name":"Solomon","tier":0,"aliases":[]},
+      {"name":"Saul","tier":0,"aliases":[]},
+      {"name":"Ahab","tier":1,"aliases":[]},
+      {"name":"Hezekiah","tier":1,"aliases":[]},
+      {"name":"Josiah","tier":1,"aliases":[]},
+      {"name":"Rehoboam","tier":2,"aliases":[]},
+      {"name":"Jeroboam","tier":2,"aliases":[]},
+      {"name":"Jehoshaphat","tier":2,"aliases":[]},
+      {"name":"Uzziah","tier":3,"aliases":["azariah"]},
+      {"name":"Jehu","tier":3,"aliases":[]},
+      {"name":"Manasseh","tier":3,"aliases":[]},
+      {"name":"Asa","tier":3,"aliases":[]},
+      {"name":"Zedekiah","tier":3,"aliases":[]},
+      {"name":"Ahaz","tier":4,"aliases":[]},
+      {"name":"Jotham","tier":4,"aliases":[]},
+      {"name":"Joash","tier":4,"aliases":["jehoash"]},
+      {"name":"Omri","tier":4,"aliases":[]},
+      {"name":"Hoshea","tier":4,"aliases":[]},
+      {"name":"Amaziah","tier":4,"aliases":[]},
+      {"name":"Jehoiakim","tier":4,"aliases":[]},
+      {"name":"Jehoiachin","tier":4,"aliases":["jeconiah","coniah"]},
+      {"name":"Abijah","tier":4,"aliases":["abijam"]},
+      {"name":"Jehoram","tier":4,"aliases":["joram"]},
+      {"name":"Ahaziah","tier":4,"aliases":[]},
+      {"name":"Amon","tier":4,"aliases":[]},
+      {"name":"Jehoahaz","tier":4,"aliases":[]},
+      {"name":"Nadab","tier":4,"aliases":[]},
+      {"name":"Baasha","tier":4,"aliases":[]},
+      {"name":"Elah","tier":4,"aliases":[]},
+      {"name":"Zimri","tier":4,"aliases":[]},
+      {"name":"Menahem","tier":4,"aliases":[]},
+      {"name":"Pekah","tier":4,"aliases":[]},
+      {"name":"Shallum","tier":4,"aliases":[]},
+      {"name":"Zechariah","tier":4,"aliases":[]},
+      {"name":"Ish-bosheth","tier":4,"aliases":["ishbosheth","ishbaal"]},
+      {"name":"Pekahiah","tier":5,"aliases":[]}
+    ]
+  },
+  {
+    "id": "minor-prophets",
+    "q": "Name one of the twelve minor prophets.",
+    "ref": "Hosea – Malachi",
+    "tradition": "protestant-66",
+    "sources": [
+      "Hosea - Malachi"
+    ],
+    "passage": {
+      "ref": "Micah 6:8",
+      "text": "He has shown you, O man, what is good.",
+      "translation": "WEB",
+      "excerpt": true,
+      "source": "https://ebible.org/engwebu/MIC06.htm",
+      "verified": "2026-12-07"
+    },
+    "review": {
+      "status": "draft",
+      "by": "",
+      "date": "",
+      "notes": ""
+    },
+    "answers": [
+      {"name":"Jonah","tier":0,"aliases":[]},
+      {"name":"Hosea","tier":1,"aliases":[]},
+      {"name":"Amos","tier":1,"aliases":[]},
+      {"name":"Micah","tier":1,"aliases":[]},
+      {"name":"Joel","tier":2,"aliases":[]},
+      {"name":"Malachi","tier":2,"aliases":[]},
+      {"name":"Zechariah","tier":2,"aliases":[]},
+      {"name":"Habakkuk","tier":3,"aliases":["habakuk","habbakuk"]},
+      {"name":"Haggai","tier":3,"aliases":[]},
+      {"name":"Zephaniah","tier":4,"aliases":[]},
+      {"name":"Obadiah","tier":4,"aliases":[]},
+      {"name":"Nahum","tier":5,"aliases":[]}
+    ]
+  }
+]
